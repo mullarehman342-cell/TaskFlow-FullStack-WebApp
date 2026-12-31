@@ -1,0 +1,6 @@
+{
+  "name": "TaskFlow",
+  "description": "TaskFlow helps you organize work, track progress, and manage personal tasks with accounts, priorities, statuses, and due dates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

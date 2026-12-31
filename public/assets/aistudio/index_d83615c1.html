@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskFlow helps you organize work, track progress and manage tasks.">
+  <title>TaskFlow — Get things done</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>window.TASKFLOW_CSRF = {{ csrf_token|tojson }};</script>
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="/"><span class="brand-mark">T</span><span>TaskFlow</span></a><span class="top-note">Plan clearly. Do confidently.</span></header>
+    <section id="auth-view" class="auth-layout">
+      <div class="intro"><span class="eyebrow">YOUR PERSONAL WORKSPACE</span><h1>Make room for<br><span>great work.</span></h1><p>Keep your tasks organized, track your progress, and turn your plans into achievements.</p><div class="intro-points"><span>✓ Simple task management</span><span>✓ Clear daily progress</span><span>✓ Your own secure workspace</span></div></div>
+      <div class="auth-card">
+        <div class="auth-heading"><div class="mini-icon">✦</div><h2 id="auth-title">Welcome back</h2><p id="auth-subtitle">Sign in to continue to your workspace.</p></div>
+        <form id="auth-form">
+          <div id="name-wrap" class="field hidden"><label for="name">Full name</label><input id="name" autocomplete="name" placeholder="Your name"></div>
+          <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required minlength="8"></div>
+          <button class="primary-btn full" type="submit" id="auth-submit">Sign in <span>→</span></button>
+        </form>
+        <p class="switch-copy" id="switch-copy">New to TaskFlow? <button type="button" id="switch-auth">Create an account</button></p>
+        <p class="message" id="auth-message" role="status"></p>
+      </div>
+    </section>
+    <section id="app-view" class="hidden">
+      <div class="welcome-row"><div><span class="eyebrow">YOUR OVERVIEW</span><h1>Good to see you, <span id="user-name">there</span>.</h1><p>Here’s what’s happening with your tasks.</p></div><button id="logout-btn" class="quiet-btn">↗ Log out</button></div>
+      <div class="stats-grid"><article class="stat-card"><span>Total tasks</span><strong id="stat-total">0</strong><small>All your tasks</small></article><article class="stat-card"><span>Pending</span><strong id="stat-pending">0</strong><small>Waiting to start</small></article><article class="stat-card"><span>In progress</span><strong id="stat-progress">0</strong><small>Currently working</small></article><article class="stat-card"><span>Completed</span><strong id="stat-completed">0</strong><small>Nicely done</small></article></div>
+      <div class="workspace">
+        <section class="panel task-panel"><div class="panel-head"><div><h2>Your tasks</h2><p>Keep every next step in sight.</p></div><button id="new-task-btn" class="primary-btn">＋ New task</button></div>
+          <div class="toolbar"><input id="search" placeholder="⌕  Search tasks..." aria-label="Search tasks"><select id="filter-status" aria-label="Filter by status"><option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+          <div id="task-list" class="task-list"><div class="empty-state">Loading your workspace…</div></div>
+        </section>
+        <aside class="panel side-panel"><div class="side-icon">✧</div><h3>Small steps add up.</h3><p>Choose one important task, give it your focus, and keep moving forward.</p><div class="tip-line"></div><span class="tip-label">TASKFLOW TIP</span><p class="tip-text">Break large goals into smaller, clear actions.</p></aside>
+      </div>
+    </section>
+    <footer>TaskFlow <span>·</span> Built to help you focus on what matters.</footer>
+  </main>
+  <dialog id="task-dialog" class="task-dialog"><form id="task-form" method="dialog"><div class="dialog-head"><div><span class="eyebrow">TASK DETAILS</span><h2 id="dialog-title">Create a task</h2></div><button type="button" id="close-dialog" class="close-btn" aria-label="Close">×</button></div><label for="task-title">Task title</label><input id="task-title" maxlength="120" required placeholder="What needs to get done?"><label for="task-description">Description</label><textarea id="task-description" rows="3" placeholder="Add a few details (optional)"></textarea><div class="form-row"><div><label for="task-priority">Priority</label><select id="task-priority"><option>Low</option><option selected>Medium</option><option>High</option></select></div><div><label for="task-due">Due date</label><input id="task-due" type="date"></div></div><div id="status-wrap" class="field hidden"><label for="task-status">Status</label><select id="task-status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div><p id="task-message" class="message" role="status"></p><button class="primary-btn full" type="submit">Save task <span>→</span></button></form></dialog>
+</body></html>

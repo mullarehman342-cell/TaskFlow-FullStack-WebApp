@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #18233b;
+  --color-muted: #78839a;
+  --color-line: #e8edf5;
+  --color-brand-blue: #5269e8;
+  --color-brand-purple: #8066e9;
+  --color-canvas: #f6f8fd;
+  --shadow-card: 0 20px 60px rgba(39, 55, 105, 0.09);
+  --shadow-stat: 0 8px 25px rgba(39, 55, 105, 0.035);
+  --shadow-btn: 0 8px 18px rgba(92, 105, 224, 0.2);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #5269e8, #8066e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-bg {
+  background: linear-gradient(110deg, #5269e8, #8066e9);
+}
+
+.brand-mark-bg {
+  background: linear-gradient(135deg, #5269e8, #8066e9);
+}
+
+.side-panel-bg {
+  background: linear-gradient(150deg, #ffffff, #f7f7ff);
+}
+
+.ambient-blob-one {
+  background: radial-gradient(circle, #dcdfff, transparent 70%);
+}
+
+.ambient-blob-two {
+  background: radial-gradient(circle, #dce9ff, transparent 70%);
+}
